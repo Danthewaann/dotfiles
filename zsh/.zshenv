@@ -9,7 +9,7 @@ if [[ -z $TMUX ]]; then
     export XDG_CONFIG_HOME="$HOME/.config"
 
     # Setup root variables
-    export NVM_DIR="$XDG_CONFIG_HOME/nvm"
+    export NVM_ROOT="$XDG_CONFIG_HOME/nvm"
     export PYENV_ROOT="$HOME/.pyenv"
     export RBENV_ROOT="$HOME/.rbenv"
 
