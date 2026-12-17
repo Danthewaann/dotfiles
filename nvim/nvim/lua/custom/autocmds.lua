@@ -138,7 +138,7 @@ autocmd("TextYankPost", {
   group = augroup("YankHighlight", { clear = true }),
   pattern = "*",
   callback = function()
-    vim.hl.on_yank({ higroup = "Yank" })
+    vim.hl.hl_op({ higroup = "Yank" })
   end,
 })
 

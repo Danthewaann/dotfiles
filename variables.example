@@ -6,7 +6,7 @@ export NODE_VERSION=22.16.0
 export GO_VERSION=1.23.5
 export RUBY_VERSION=3.3.2
 export TMUX_VERSION=3.8
-export NVIM_VERSION=v0.12.5
+export NVIM_VERSION=v0.13.0
 
 # Make sure this is set as my scripts require it
 export XDG_CONFIG_HOME="$HOME/.config"

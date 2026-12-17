@@ -20,7 +20,7 @@ return {
       callback = function(args)
         local token = args.data.token
         local capture = nil
-        for _, value in ipairs(vim.treesitter.get_captures_at_pos(args.buf, token.line, token.start_col)) do
+        for _, value in ipairs(vim.treesitter.get_captures(args.buf, { token.line, token.start_col })) do
           if token.type == "method" then
             if value.capture == "constructor" then
               capture = "@constructor"
