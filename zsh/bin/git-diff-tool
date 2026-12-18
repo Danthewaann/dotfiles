@@ -18,6 +18,6 @@ base_branch: str = args.base_branch or _utils.get_base_branch(check_gh=True)
 cur_branch: str = args.cur_branch or _utils.get_current_branch()
 
 _utils.run_system_command(
-    ["git", "difftool", "-d", base_branch, cur_branch],
+    ["git", "difftool", "-d", f"{base_branch}...{cur_branch}"],
     capture_output=False,
 )
