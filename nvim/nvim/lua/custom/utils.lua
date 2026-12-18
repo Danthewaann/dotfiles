@@ -99,6 +99,7 @@ module.generate_pytest_options = function(mode, include_json_report)
   -- and disable it when running the nearest or file test strategies
   local xdist_installed = vim.system({ "grep", "pytest-xdist", "pyproject.toml" }, { text = true }):wait()
   local json_report_installed = vim.system({ "grep", "pytest-json-report", "pyproject.toml" }, { text = true }):wait()
+  local benchmark_installed = vim.system({ "grep", "pytest-benchmark", "pyproject.toml" }, { text = true }):wait()
   if mode == "vim-test" then
     options = {
       nearest = "-vv",
@@ -116,6 +117,12 @@ module.generate_pytest_options = function(mode, include_json_report)
       options.nearest = options.nearest .. json_report_args
       options.file = options.file .. json_report_args
       options.suite = options.suite .. json_report_args
+    end
+    if benchmark_installed.code == 0 then
+      local benchmark_args = " --benchmark-disable"
+      options.nearest = options.nearest .. benchmark_args
+      options.file = options.file .. benchmark_args
+      options.suite = options.suite .. benchmark_args
     end
   elseif mode == "dap" then
     if xdist_installed.code == 0 then
