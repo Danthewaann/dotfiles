@@ -345,7 +345,7 @@ return {
           title = "My Custom Commands",
           layout = "select",
           transform = function(item, ctx)
-            if string.find(item.command.definition, "CUSTOM: ") == nil then
+            if string.find(item.command.desc or "", "CUSTOM: ") == nil then
               return false
             end
             return true
