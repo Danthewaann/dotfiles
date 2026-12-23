@@ -22,12 +22,12 @@ fi
 # Install and configure rbenv
 if [[ ! -d ~/.rbenv ]]; then
     run_command "cloning rbenv to -> $HOME/.rbenv" \
-        "git clone https://github.com/rbenv/rbenv.git ~/.rbenv"
+        "git clone git@github.com:rbenv/rbenv.git ~/.rbenv"
 fi
 
 if [[ ! -d ~/.rbenv/plugins/ruby-build ]]; then
     run_command "cloning ruby-build to -> $HOME/.rbenv/plugins/ruby-build" \
-        "git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build"
+        "git clone git@github.com:rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build"
 fi
 
 # Setup Ruby version manager

@@ -9,39 +9,27 @@ BASE_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 export LOG_FILE="$BASE_DIR/debug.log"
 
 info() {
-    printf "\r[\033[00;34m.....\033[0m] %s\n" "$1"
-    log_to_file " .. " "$1"
+    printf "\r[\033[00;34m INFO\033[0m] %s\n" "$1"
 }
 
 warn() {
     printf "\r[\033[0;33m WARN\033[0m] %s\n" "$1"
-    log_to_file "WARN" "$1"
 }
 
 debug() {
     printf "\r[\033[0;33mDEBUG\033[0m] %s\n" "$1"
-    log_to_file "DEBUG" "$1"
 }
 
 user() {
     printf "\r[ \033[0;33m  ??\033[0m] %s\n" "$1"
-    log_to_file " ?? " "$1"
 }
 
 success() {
     printf "\r\033[2K[ \033[00;32m  OK\033[0m] %s\n" "$1"
-    log_to_file " OK " "$1"
 }
 
 fail() {
     printf "\r\033[2K[\033[0;31m FAIL\033[0m] %s\n" "$1"
-    log_to_file "FAIL" "$1"
-}
-
-log_to_file() {
-    local cur_date
-    cur_date=$(get_date)
-    printf "%s [%s] %s\n" "$cur_date" "$1" "$2" >>"$LOG_FILE"
 }
 
 get_date() {
@@ -54,16 +42,12 @@ run_command() {
 
     info "$msg"
     while [[ $# -gt 0 ]]; do
-        if ! output=$(eval "$1" 2>&1); then
+        if ! eval "$1"; then
             info ""
             fail "failed to run: $1"
-            fail ""
-            while IFS= read -r line; do fail "$line"; done <<<"$output"
             if [[ "$IGNORE_ERRORS" -eq 0 ]]; then
                 exit 1
             fi
-        elif [[ "$DEBUG" -eq 1 ]]; then
-            while IFS= read -r line; do debug "$line"; done <<<"$output"
         fi
         shift
     done

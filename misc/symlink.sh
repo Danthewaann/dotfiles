@@ -10,7 +10,9 @@ source "$SCRIPT_DIR"/../common
 echo "$SCRIPT_DIR/.jq" "$HOME/.jq"
 
 if [[ $OSTYPE != "darwin"* ]]; then
-    sudo mkdir -p /etc/keyd
+    if ! [[ -d /etc/keyd ]]; then
+        sudo mkdir -p /etc/keyd
+    fi
     echo "$SCRIPT_DIR/keyd.conf" "/etc/keyd/default.conf" "true"
 
     echo "$SCRIPT_DIR/i3" "$XDG_CONFIG_HOME/i3"
@@ -19,7 +21,9 @@ if [[ $OSTYPE != "darwin"* ]]; then
 
     echo "$SCRIPT_DIR/polybar" "$XDG_CONFIG_HOME/polybar"
 
-    mkdir -p "$HOME/.local/bin"
+    if ! [[ -d "$HOME/.local/bin" ]]; then
+        mkdir -p "$HOME/.local/bin"
+    fi
     echo "$SCRIPT_DIR/lockscreen" "$HOME/.local/bin/lockscreen"
 
     echo "$SCRIPT_DIR/dunst" "$XDG_CONFIG_HOME/dunst"

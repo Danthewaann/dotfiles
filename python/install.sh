@@ -22,7 +22,7 @@ fi
 # Install and configure pyenv
 if [[ ! -d ~/.pyenv ]]; then
     run_command "cloning pyenv to -> $HOME/.pyenv" \
-        "git clone https://github.com/pyenv/pyenv.git ~/.pyenv"
+        "git clone git@github.com:pyenv/pyenv.git ~/.pyenv"
 
     run_command "configuring pyenv" \
         "cd ~/.pyenv && src/configure && make -C src && cd -"

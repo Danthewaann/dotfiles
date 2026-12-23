@@ -59,7 +59,7 @@ fi
 
 if [[ ! -d ~/.tmux/plugins/tpm ]]; then
     run_command "cloning tpm to -> ~/.tmux/plugins/tpm" \
-        "git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm"
+        "git clone git@github.com:tmux-plugins/tpm ~/.tmux/plugins/tpm"
 fi
 
 # Install TPM plugins

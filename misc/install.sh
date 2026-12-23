@@ -107,7 +107,7 @@ else
 
     if [[ ! -d "$HOME/.keyd" ]]; then
         run_command "downloading keyd" \
-            "git clone https://github.com/rvaiya/keyd $HOME/.keyd"
+            "git clone git@github.com:rvaiya/keyd $HOME/.keyd"
     fi
 
     cd "$HOME/.keyd"
@@ -139,7 +139,7 @@ else
 
     if [[ ! -d "$HOME/rofi-collection" ]]; then
         run_command "downloading rofi-collection" \
-            "git clone https://github.com/Murzchnvok/rofi-collection $HOME/rofi-collection"
+            "git clone git@github.com:Murzchnvok/rofi-collection $HOME/rofi-collection"
         run_command "installing rofi onedark theme" \
             "mkdir -p $HOME/.local/share/rofi/themes && cp $HOME/rofi-collection/tokyonight/tokyonight.rasi $HOME/.local/share/rofi/themes"
     fi
@@ -154,7 +154,7 @@ else
         run_command "installing i3lock-color dependencies" \
             "sudo apt-get install -y autoconf gcc make pkg-config libpam0g-dev libcairo2-dev libfontconfig1-dev libxcb-composite0-dev libev-dev libx11-xcb-dev libxcb-xkb-dev libxcb-xinerama0-dev libxcb-randr0-dev libxcb-image0-dev libxcb-util-dev libxcb-xrm-dev libxkbcommon-dev libxkbcommon-x11-dev libjpeg-dev libgif-dev"
         run_command "downloading i3lock-color" \
-            "git clone https://github.com/Raymo111/i3lock-color.git $HOME/i3lock-color"
+            "git clone git@github.com:Raymo111/i3lock-color.git $HOME/i3lock-color"
         run_command "installing i3lock-color" \
             "cd $HOME/i3lock-color && ./install-i3lock-color.sh"
     fi
@@ -170,7 +170,7 @@ else
 
     if [[ ! -d "$HOME/picom" ]]; then
         run_command "downloading picom" \
-            "git clone https://github.com/yshui/picom.git $HOME/picom"
+            "git clone git@github.com:yshui/picom.git $HOME/picom"
     fi
 
     run_command "installing picom dependencies" \

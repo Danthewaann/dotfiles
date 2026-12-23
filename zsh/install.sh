@@ -39,21 +39,21 @@ ZSH_CUSTOM=${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}
 
 if [[ ! -d $ZSH_CUSTOM/plugins/zsh-autosuggestions ]]; then
     run_command "installing zsh-autosuggestions" \
-        "git clone https://github.com/zsh-users/zsh-autosuggestions $ZSH_CUSTOM/plugins/zsh-autosuggestions"
+        "git clone git@github.com:zsh-users/zsh-autosuggestions $ZSH_CUSTOM/plugins/zsh-autosuggestions"
 fi
 
 if [[ ! -d $ZSH_CUSTOM/plugins/zsh-syntax-highlighting ]]; then
     run_command "installing zsh-syntax-highlighting" \
-        "git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
+        "git clone git@github.com:zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 fi
 
 if [[ ! -d $ZSH_CUSTOM/plugins/zsh-lazyload ]]; then
     run_command "installing zsh-lazyload" \
-        "git clone https://github.com/qoomon/zsh-lazyload $ZSH_CUSTOM/plugins/zsh-lazyload"
+        "git clone git@github.com:qoomon/zsh-lazyload $ZSH_CUSTOM/plugins/zsh-lazyload"
 fi
 
 if [[ ! -d $ZSH_CUSTOM/plugins/zsh-fzf-history-search ]]; then
     run_command "installing zsh-fzf-history-search" \
-        "git clone https://github.com/joshskidmore/zsh-fzf-history-search ${ZSH_CUSTOM}/plugins/zsh-fzf-history-search"
+        "git clone git@github.com:joshskidmore/zsh-fzf-history-search ${ZSH_CUSTOM}/plugins/zsh-fzf-history-search"
 fi
 
