@@ -24,35 +24,24 @@ return {
       vim.cmd("Git | normal 1gu")
     end, { desc = "[G]it Status" })
 
-    utils.create_command("GitDiff", function()
-      local cmd = { "git-get-base-branch" }
-      local obj = vim.system(cmd):wait()
-      if obj.code ~= 0 then
-        utils.handle_system_err("get base branch", cmd, obj)
-        return
-      end
-      local base_branch = vim.fn.trim(obj.stdout)
-      vim.cmd(":Git diff " .. base_branch)
-    end, { desc = "Show diff base branch" }, "gd")
-    utils.create_command("GitMergeTool", function()
-      vim.cmd(":Git mergetool")
-    end, { desc = "Diff current branch dir against remote base branch dir and jump to conflicts" }, "gmt")
-    utils.create_command("GitLog", function()
-      -- see `git help log` for detailed help.
-      --   %h: abbreviated commit hash
-      --   %d: ref names, like the --decorate option of git-log(1)
-      --   %cn: committer name
-      --   %ce: committer email
-      --   %cr: committer date, relative
-      --   %ci: committer date, ISO 8601-like format
-      --   %an: author name
-      --   %ae: author email
-      --   %ar: author date, relative
-      --   %ai: author date, ISO 8601-like format
-      --   %s: subject
-      vim.cmd(
-        ":Git log --graph --pretty=format:'%C(auto)%h%Creset %C(cyan)(%cr)%Creset %C(green)(%an)%Creset %s'")
-    end, { desc = "Show diff base branch" }, "gl")
+    utils.cabbrev("gd", "Git diff")
+    utils.cabbrev("gdt", "Git difftool")
+    utils.cabbrev("gmt", "Git mergetool")
+    -- see `git help log` for detailed help.
+    --   %h: abbreviated commit hash
+    --   %d: ref names, like the --decorate option of git-log(1)
+    --   %cn: committer name
+    --   %ce: committer email
+    --   %cr: committer date, relative
+    --   %ci: committer date, ISO 8601-like format
+    --   %an: author name
+    --   %ae: author email
+    --   %ar: author date, relative
+    --   %ai: author date, ISO 8601-like format
+    --   %s: subject
+    utils.cabbrev("gl",
+      "Git log --graph --pretty=format:\"%C(auto)%h%Creset (%cr) (%an) %s\""
+    )
 
     vim.keymap.set({ "n", "v" }, "<leader>gb", ":Git blame<CR>", { desc = "[G]it [B]lame", silent = true })
     vim.keymap.set({ "n", "v" }, "<leader>gy", ":GBrowse!<CR>",

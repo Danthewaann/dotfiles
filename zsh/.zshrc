@@ -79,11 +79,11 @@ alias dps='docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Names}}\t{{.Running
 alias gx='git jump merge'
 alias gp='git-apply-patch'
 function dt () { nvim -d "$1" "$2" }
-function gd () { base_branch=${1:-origin/$(git-get-base-branch)}...HEAD; nvim . -c "Git diff $base_branch | only" }
-alias gdt='git-diff-tool'
-function gds () { git --no-pager diff --shortstat ${1:-origin/$(git-get-base-branch)}...HEAD | trim }
-function gmt () { git mergetool }
-function gl () { nvim . -c "GitLog" -c "only" }
+alias gd='git diff'
+alias gdt='git difftool -d'
+alias gds='git --no-pager diff --shortstat'
+alias gmt='git mergetool'
+alias gl="git log --graph --pretty=format:'%C(auto)%h%Creset (%cr) (%an) %s'"
 
 # Some convenience functions
 function b64e () { echo -n "$1" | base64 }

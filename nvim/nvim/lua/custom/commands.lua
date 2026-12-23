@@ -324,25 +324,7 @@ utils.create_command("GitConflicts", function()
 end, { desc = "Show Git Conflicts" }, "gx")
 
 -- Diff commands
-utils.create_command("GitDiffStats", function()
-  local cmd = { "git-get-base-branch" }
-  local obj = vim.system(cmd):wait()
-  if obj.code ~= 0 then
-    utils.handle_system_err("get base branch", cmd, obj)
-    return
-  end
-  local base_branch = vim.fn.trim(obj.stdout)
-
-  cmd = { "git", "--no-pager", "diff", "--shortstat", ("%s..HEAD"):format(base_branch) }
-  obj = vim.system(cmd):wait()
-  if obj.code ~= 0 then
-    utils.handle_system_err("get base branch", cmd, obj)
-    return
-  end
-  local stat = vim.fn.trim(obj.stdout)
-
-  utils.print(stat)
-end, { desc = "Show diff stats with base branch" }, "gds")
+utils.cabbrev("gds", "Git --no-pager diff --shortstat")
 utils.create_command("DiffFiles", function(args)
   local first = nil
   local second = nil
