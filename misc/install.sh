@@ -75,6 +75,9 @@ if [[ $OSTYPE == "darwin"* ]]; then
     run_command "installing wordnet" \
         "brew install wordnet"
 else
+    run_command "installing make" \
+        "sudo apt-get install -y make"
+
     run_command "installing fd" \
         "sudo apt-get install -y fd-find"
 
