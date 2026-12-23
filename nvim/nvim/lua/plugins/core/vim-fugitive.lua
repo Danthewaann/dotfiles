@@ -32,7 +32,7 @@ return {
         return
       end
       local base_branch = vim.fn.trim(obj.stdout)
-      vim.cmd(":Git diff " .. base_branch .. " | only")
+      vim.cmd(":Git diff " .. base_branch)
     end, { desc = "Show diff base branch" }, "gd")
     utils.create_command("GitMergeTool", function()
       vim.cmd(":Git mergetool")
